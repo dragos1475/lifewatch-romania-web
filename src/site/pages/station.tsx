@@ -22,7 +22,7 @@ import { Card, CardBody, CardText, CardTitle, Tag } from "../components/lw-ui";
 
 const LABS: Record<string, string[]> = {
   sinaia: ["Centrul de date LifeWatch România (HPC și cloud privat)", "Laboratoare virtuale conectate la LifeWatch ERIC", "Bază pentru ecologia montană din Bucegi și Piatra Craiului"],
-  braila: ["Laborator de ecologie a zonelor inundabile", "Laborator de genetică pentru studii ecosistemice în zone umede", "Cabana de teren Stăncuța, nave de cercetare și ponton-laborator", "Stație de flux ICOS pe Insula Mare a Brăilei"],
+  braila: ["Laborator de ecologie a zonelor inundabile", "Laborator de genetică pentru studii ecosistemice în zone umede", "Cabana de teren Stăncuța, nave de cercetare și ponton-laborator", "Stație de flux pe Insula Mare a Brăilei"],
   orsova: ["Laborator de monitorizare, prelevare și analiză a probelor geomatice pentru ecosisteme fluviale", "Drone, batimetrie și senzori pentru lacul de acumulare Porțile de Fier I", "Geochimia sedimentelor"],
   "sfantu-gheorghe": ["Grupul de Cercetări Costiere al Facultății de Geografie", "Instrumente optice pentru biologie și ecologie marină", "Infrastructură GIS și de teledetecție", "Monitorizarea plajelor, a furtunilor și a evoluției Peninsulei Sacalin"],
 };

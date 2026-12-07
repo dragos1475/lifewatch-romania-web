@@ -63,7 +63,7 @@ export default function NetworkPage() {
 
       <Container className="grid gap-4 pt-6">
         <SectionHeader index="03" eyebrow="Infrastructuri" title="Infrastructuri europene de cercetare" />
-        <Reveal className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <Reveal className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {INFRASTRUCTURES.map((i) => (
             <a key={i.id} href={i.url} target="_blank" rel="noreferrer" className="group grid content-start gap-1.5 rounded-[16px] border border-border bg-surface p-4 shadow-card transition-colors hover:border-border-strong">
               <span className="flex items-start justify-between gap-2">

@@ -43,7 +43,6 @@ export default function About(_: ViewProps) {
     ["https://github.com/alexdum/ltser", "github.com/alexdum/ltser", t("about.src.ltser")],
     ["https://github.com/GabrielMajeri/lifewatch-romania", "github.com/GabrielMajeri/lifewatch-romania", t("about.src.lifewatch")],
     ["https://lifewatch.ro", "lifewatch.ro", t("about.src.lw")],
-    ["https://www.icos-etc.eu/icos/documents/instructions/", "icos-etc.eu", t("about.src.icos")],
     ["http://statistici.roda.ro/", "statistici.roda.ro", t("about.src.roda")],
   ];
   return (

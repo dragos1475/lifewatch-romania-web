@@ -8,7 +8,7 @@ export const WELCOME_GROUPS: { cats: Cat[]; label: string; en: string }[] = [
   { cats: ['statiune'], label: 'stațiuni de cercetare', en: 'research stations' },
   { cats: ['ltser'], label: 'platforme LTSER', en: 'LTSER platforms' },
   { cats: ['lter'], label: 'situri LTER', en: 'LTER sites' },
-  { cats: ['icos', 'icos-cat'], label: 'stații de flux', en: 'flux stations' },
+  { cats: ['flux'], label: 'stații de flux', en: 'flux stations' },
   { cats: ['meteo'], label: 'stații climatice', en: 'weather stations' },
 ];
 export const WELCOME_POINTS = [...LW_POINTS].sort((a, b) => a.lon - b.lon || a.lat - b.lat);

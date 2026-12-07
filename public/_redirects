@@ -7,3 +7,27 @@
 /infrastructura/orsova/*            /statiuni/orsova/            301
 /infrastructura/sfantu-gheorghe     /statiuni/sfantu-gheorghe/   301
 /infrastructura/sfantu-gheorghe/*   /statiuni/sfantu-gheorghe/   301
+
+# Flux station pages renamed and the two ICOS catalogue points removed on 2026-12-07.
+/situri/statia-de-flux-icos-enisala                     /situri/statia-de-flux-enisala/                 301
+/situri/statia-de-flux-icos-enisala/*                   /situri/statia-de-flux-enisala/                 301
+/situri/statia-de-flux-icos-insula-mare-a-brailei       /situri/statia-de-flux-insula-mare-a-brailei/   301
+/situri/statia-de-flux-icos-insula-mare-a-brailei/*     /situri/statia-de-flux-insula-mare-a-brailei/   301
+/situri/statia-de-flux-icos-comana                      /situri/statia-de-flux-comana/                  301
+/situri/statia-de-flux-icos-comana/*                    /situri/statia-de-flux-comana/                  301
+/situri/marea-neagra-constanta-bsc                      /situri/                                        301
+/situri/marea-neagra-constanta-bsc/*                    /situri/                                        301
+/situri/cluj-napoca-clj                                 /situri/                                        301
+/situri/cluj-napoca-clj/*                               /situri/                                        301
+/en/situri/statia-de-flux-icos-enisala                  /en/situri/statia-de-flux-enisala/              301
+/en/situri/statia-de-flux-icos-enisala/*                /en/situri/statia-de-flux-enisala/              301
+/en/situri/statia-de-flux-icos-insula-mare-a-brailei    /en/situri/statia-de-flux-insula-mare-a-brailei/  301
+/en/situri/statia-de-flux-icos-insula-mare-a-brailei/*  /en/situri/statia-de-flux-insula-mare-a-brailei/  301
+/en/situri/statia-de-flux-icos-comana                   /en/situri/statia-de-flux-comana/               301
+/en/situri/statia-de-flux-icos-comana/*                 /en/situri/statia-de-flux-comana/               301
+/en/situri/marea-neagra-constanta-bsc                   /en/situri/                                     301
+/en/situri/marea-neagra-constanta-bsc/*                 /en/situri/                                     301
+/en/situri/cluj-napoca-clj                              /en/situri/                                     301
+/en/situri/cluj-napoca-clj/*                            /en/situri/                                     301
+/img/site/statia-de-flux-icos-de-la-enisala-vedere-aeriana-9dcd0bec.jpg  /img/site/statia-de-flux-de-la-enisala-vedere-aeriana-9dcd0bec.jpg  301
+/img/site/statia-de-flux-icos-de-la-enisala-in-zona-umeda--47c58b77.jpg  /img/site/statia-de-flux-de-la-enisala-in-zona-umeda--47c58b77.jpg  301

@@ -123,7 +123,6 @@ export default function WelcomePage() {
       <a href="https://unibuc.ro/" target="_blank" rel="noreferrer"><img src={asset(LOGOS.ub.src)} alt={LOGOS.ub.alt} /></a>
       <a href="https://www.lifewatch.eu/" target="_blank" rel="noreferrer" className="welcome-partner-type">LifeWatch <small>ERIC</small></a>
       <a href="https://elter-ri.eu/" target="_blank" rel="noreferrer" className="welcome-partner-type">eLTER <small>RESEARCH INFRASTRUCTURE</small></a>
-      <a href="https://www.icos-cp.eu/" target="_blank" rel="noreferrer" className="welcome-partner-type">ICOS <small>CARBON OBSERVATION SYSTEM</small></a>
       <a href="https://www.danubius-ri.eu/" target="_blank" rel="noreferrer" className="welcome-partner-type">DANUBIUS <small>RESEARCH INFRASTRUCTURE</small></a>
     </section>
   </main>;

@@ -50,7 +50,6 @@ export interface Infrastructure {
 export const INFRASTRUCTURES: Infrastructure[] = [
   { id: "lifewatch", name: "LifeWatch ERIC", short: "LifeWatch", role: "Infrastructură e-Science pentru cercetarea biodiversității și a ecosistemelor.", url: "https://www.lifewatch.eu/" },
   { id: "elter", name: "eLTER RI", short: "eLTER", role: "Cercetare ecologică pe termen lung, în situri și platforme socio-ecologice.", url: "https://elter-ri.eu/" },
-  { id: "icos", name: "ICOS", short: "ICOS", role: "Observarea gazelor cu efect de seră și a fluxurilor de carbon.", url: "https://www.icos-cp.eu/" },
   { id: "danubius", name: "DANUBIUS-RI", short: "DANUBIUS", role: "Cercetarea sistemelor râu-mare, de la bazinul hidrografic la zona costieră.", url: "https://www.danubius-ri.eu/" },
 ];
 

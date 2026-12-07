@@ -50,7 +50,7 @@ export const STATIONS: Station[] = [
     county: "Brăila",
     setting: "Lunca Dunării, Bălțile Brăilei",
     summary:
-      "Stație de cercetare în lunca Dunării, înființată în 1955. Coordonează monitorizarea platformei LTSER Insulele Brăilei și găzduiește componente LifeWatch, ICOS, DANUBIUS și LTER.",
+      "Stație de cercetare în lunca Dunării, înființată în 1955. Coordonează monitorizarea platformei LTSER Insulele Brăilei și găzduiește componente LifeWatch, DANUBIUS și LTER.",
     focus: ["Climă și hidrologie", "Nutrienți", "Vegetație", "Păsări acvatice"],
     operator: "Centrul de Cercetare în Ecologie Sistemică și Sustenabilitate, Universitatea din București",
     address: "Str. Ciprian Porumbescu nr. 4, Brăila",
@@ -62,7 +62,7 @@ export const STATIONS: Station[] = [
     facts: [
       { label: "Înființare", value: "1955, stație hidrobiologică" },
       { label: "Platformă LTSER", value: "Insulele Brăilei" },
-      { label: "Infrastructuri", value: "LifeWatch, ICOS, DANUBIUS, LTER" },
+      { label: "Infrastructuri", value: "LifeWatch, DANUBIUS, LTER" },
     ],
     sections: [
       {
@@ -248,7 +248,7 @@ export const STATIONS: Station[] = [
           { title: "Stocare și procesare rapidă", body: "Capacitate pentru volume mari de date brute și derivate." },
           { title: "Analiză la scară mare", body: "Suport pentru infrastructura și aplicațiile de analiză a datelor masive." },
           { title: "Laboratoare virtuale", body: "Medii de lucru partajate, accesibile de la distanță." },
-          { title: "Conectare europeană", body: "Schimb de date brute și rezultate ale modelării cu LifeWatch ERIC, ICOS, DANUBIUS și eLTER." },
+          { title: "Conectare europeană", body: "Schimb de date brute și rezultate ale modelării cu LifeWatch ERIC, DANUBIUS și eLTER." },
         ],
       },
       {

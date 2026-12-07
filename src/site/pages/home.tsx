@@ -48,7 +48,7 @@ function MapHero() {
         radar={radar}
         warnings={radar}
         padTopLeft={[400, 0]}
-        label="Harta stațiunilor, platformelor LTSER, siturilor LTER și stațiilor ICOS"
+        label="Harta stațiunilor, platformelor LTSER, siturilor LTER și stațiilor de flux"
         onEea={(k, ok) => setEeaMsg(ok ? null : `Stratul „${EEA[k].label}” vine de la serverele EEA și nu se poate încărca acum.`)}
         className="h-[62vh] min-h-[420px] md:h-[min(78vh,760px)] md:min-h-[540px]"
       />
@@ -105,7 +105,7 @@ function Stats() {
     [STATIONS.length, "stațiuni de cercetare ale Universității din București"],
     [11, "laboratoare noi sau modernizate"],
     [COUNTS.meteo ?? 0, "stații climatice automate"],
-    [COUNTS.icos ?? 0, "stații de flux eddy covariance"],
+    [COUNTS.flux ?? 0, "stații de flux eddy covariance"],
     [DEIMS.length, "situri românești în registrul DEIMS-SDR"],
     [obs, "observații iNaturalist în siturile noastre"],
   ];
@@ -179,12 +179,12 @@ const TOOLS: { icon: LucideIcon; title: string; body: string; status: Status; to
   { icon: Thermometer, title: "Tablou climatic", body: "Climatologie DEIMS 1991–2020 comparată cu NASA POWER, plus temperaturi minime, maxime și radiație solară.", status: "live", to: sheet("s-sinaia"), cta: "Deschide pentru Sinaia" },
   { icon: Leaf, title: "Biodiversitate iNaturalist", body: "Specii observate, grupuri taxonomice, statut de conservare și observații recente, în limitele fiecărui sit.", status: "live", to: sheet("s-cdf8ba96"), cta: "Deschide pentru Delta Dunării" },
   { icon: Database, title: "Ocurențe GBIF", body: "Numărul de înregistrări din GBIF pentru fiecare sit, cu legătură directă la căutarea pe hartă.", status: "live", to: sheet("s-a6af4965"), cta: "Deschide pentru Neajlov" },
-  { icon: Waves, title: "Stații de flux ICOS", body: "Ce măsoară stațiile de la Brăila, Comana și Enisala și unde se găsesc datele în ICOS Carbon Portal.", status: "live", to: "situri", hash: "icos", cta: "Vezi stațiile" },
-  { icon: Link2, title: "Fișe DEIMS și API", body: "Metadate eLTER pentru fiecare sit, cu exemple de cereri API pentru DEIMS, iNaturalist, GBIF și NASA POWER.", status: "live", to: sheet("s-383aab7b"), cta: "Deschide pentru ICOS Brăila" },
+  { icon: Waves, title: "Stații de flux", body: "Ce măsoară cele cinci turnuri de covarianță turbulentă, de la Brăila la Enisala, și unde se văd datele lor.", status: "live", to: "situri", hash: "flux", cta: "Vezi stațiile" },
+  { icon: Link2, title: "Fișe DEIMS și API", body: "Metadate eLTER pentru fiecare sit, cu exemple de cereri API pentru DEIMS, iNaturalist, GBIF și NASA POWER.", status: "live", to: sheet("s-383aab7b"), cta: "Deschide pentru stația de flux Brăila" },
   { icon: Thermometer, title: "Climate Dashboard ANM", body: "Date observaționale și scenarii climatice pe grila bazinului Dunării, dezvoltate cu Administrația Națională de Meteorologie.", status: "hub", href: "https://carmine.geo.meteoromania.ro/restore4life-dss/", cta: "Deschide pe Hub" },
   { icon: Database, title: "Catalogul de date Restore4Life", body: "Catalog GeoNetwork și servicii WMS pentru siturile pilot din bazinul Dunării.", status: "hub", href: "https://r4l-data.unibuc.ro/catalog/srv/dut/catalog.search", cta: "Deschide catalogul" },
   { icon: Leaf, title: "eBird, MINKA și CrowdWater", body: "Știință cetățenească pentru păsări, biodiversitate și hidrologie, integrate în tablourile de sit ale Hub-ului.", status: "hub", href: "https://wetlandrestorationhub.eu/", cta: "Deschide Hub-ul" },
-  { icon: ClipboardList, title: "Raportare pentru Planul Național de Restaurare", body: "Fișe automate pe sit, cu corespondențe EUNIS și Anexa I spre grupurile de habitate din Regulamentul de restaurare a naturii.", status: "plan", to: "acasa", hash: "idei", cta: "Vezi ideea" },
+  { icon: ClipboardList, title: "Raportare pentru Planul Național de Restaurare", body: "Fișe automate pe sit, cu corespondențe EUNIS și Anexa I spre grupurile de habitate din Regulamentul de restaurare a naturii.", status: "plan", to: "", hash: "idei", cta: "Vezi ideea" },
 ];
 
 function ToolCard({ t }: { t: (typeof TOOLS)[number] }) {
@@ -231,7 +231,7 @@ const IN_PICTURES = [
 ];
 
 const IDEAS: [string, string][] = [
-  ["Fluxuri ICOS în timp real", "Grafice zilnice de CO₂, metan, evapotranspirație și energie pentru cele cinci stații de flux, citite direct din centrul de date de la Sinaia."],
+  ["Fluxuri de carbon în timp real", "Grafice zilnice de CO₂, metan, evapotranspirație și energie pentru cele cinci stații de flux, citite direct din centrul de date de la Sinaia."],
   ["Fișă NRR pentru fiecare sit", "Raport generat automat cu habitatele Anexei I, presiunile și măsurile potrivite, gata de folosit în Planul Național de Restaurare."],
   ["Actualizare automată nocturnă", "Un flux GitHub Actions reface instantaneul din DEIMS, iNaturalist, GBIF și NASA POWER în fiecare noapte."],
   ["BioBlitz LifeWatch România", "Câte un proiect iNaturalist pentru fiecare stațiune, cu întâlniri anuale de inventariere împreună cu studenții și comunitățile locale."],
@@ -244,14 +244,13 @@ const IDEAS: [string, string][] = [
 
 const NEWS = [
   { meta: "16 februarie 2024 · eLTER", title: "eLTER despre platformele eLT(S)ER-România și LifeWatch-România", body: "Articolul eLTER prezintă consolidarea stațiunilor Universității din București de la Orșova, Brăila, Sfântu Gheorghe și Sinaia.", href: "https://elter-ri.eu/news/breaking-new-ground-university-bucharests-eltser-romania-and-lifewatch-romania-platforms-project", cta: "Citește pe elter-ri.eu" },
-  { meta: "Septembrie 2026 · DEIMS-SDR", title: "Trei stații de flux ICOS, înregistrate în DEIMS", body: "Stațiile de la Brăila, Comana și Enisala, operate de RCSES, au acum fișe proprii în registrul european al siturilor.", to: "situri", hash: "icos", cta: "Vezi stațiile ICOS" },
+  { meta: "Septembrie 2026 · DEIMS-SDR", title: "Trei stații de flux, înregistrate în DEIMS", body: "Stațiile de la Brăila, Comana și Enisala, operate de RCSES, au acum fișe proprii în registrul european al siturilor.", to: "situri", hash: "flux", cta: "Vezi stațiile de flux" },
   { meta: "Universitatea din București", title: "LifeWatch România, conferința de final a proiectului", body: "Proiectul de infrastructură s-a încheiat, iar stațiunile și centrul de date intră în etapa de operare.", href: "https://unibuc.ro/lifewatch-romania-infrastructura-pentru-cercetare-un-proiect-incheiat-un-nou-inceput-conferinta-de-final-la-universitatea-din-bucuresti/", cta: "Citește pe unibuc.ro" },
 ];
 
 const PARTNERS = [
   { name: "LifeWatch ERIC", body: "Infrastructură de e-Știință pentru cercetarea biodiversității și a ecosistemelor.", href: "https://www.lifewatch.eu/" },
   { name: "eLTER RI", body: "Cercetare ecologică pe termen lung în situri și platforme socio-ecologice.", href: "https://elter-ri.eu/" },
-  { name: "ICOS", body: "Observarea gazelor cu efect de seră și a fluxurilor de carbon.", href: "https://www.icos-cp.eu/" },
   { name: "DANUBIUS-RI", body: "Cercetarea sistemelor fluviu–mare, de la bazin la coastă.", href: "https://www.danubius-ri.eu/" },
 ];
 const PROJECTS: { name: string; href?: string }[] = [
@@ -264,7 +263,7 @@ function Grid({ cols, children, className }: { cols: 2 | 3 | 4; children: ReactN
 }
 
 export default function HomePage() {
-  const icos = useMemo(() => P.filter((p) => p.cat === "icos" || p.cat === "icos-cat"), []);
+  const flux = useMemo(() => P.filter((p) => p.cat === "flux"), []);
   const lterCount = P.filter((p) => p.cat === "ltser" || p.cat === "lter").length;
   return (
     <>
@@ -371,13 +370,13 @@ export default function HomePage() {
         </Container>
       </Band>
 
-      <Band id="icos-elter">
+      <Band id="infrastructuri">
         <Container>
-          <SectionHeader eyebrow="Infrastructuri europene" title="LifeWatch, eLTER și ICOS, în același loc" lede="Aceleași situri servesc trei infrastructuri europene. eLTER descrie locul și ce se măsoară acolo, ICOS măsoară schimburile de carbon, apă și energie, iar LifeWatch oferă serviciile de date pentru biodiversitate." />
+          <SectionHeader eyebrow="Infrastructuri europene" title="LifeWatch și eLTER, în același loc" lede="Aceleași situri servesc două infrastructuri europene. eLTER descrie locul și ce se măsoară acolo, iar LifeWatch oferă serviciile de date pentru biodiversitate. Stațiile de flux ale proiectului măsoară schimburile de carbon, apă și energie." />
           <Grid cols={3}>
             {[
               { t: "eLTER RI", b: `Rețeaua LTER România are ${DEIMS.length} fișe în DEIMS-SDR, dintre care ${lterCount} platforme și situri LTER. Fiecare are un cod de sit european, de exemplu LTER_EU_RO_006 pentru Insulele Brăilei.`, href: "https://deims.org/networks/4260f964-0ac4-4406-8adc-5afc06e31779", cta: "LTER România în DEIMS" },
-              { t: "ICOS", b: "Proiectul a instalat cinci stații de flux care măsoară CO₂, apă și energie, iar una, într-o zonă umedă, măsoară și metanul. Stațiile de la Brăila, Comana și Enisala au fișe în DEIMS.", to: "situri", hash: "icos", cta: "Stațiile de flux" },
+              { t: "Stații de flux", b: "Proiectul a instalat cinci stații de flux care măsoară CO₂, apă și energie, iar una, într-o zonă umedă, măsoară și metanul. Stațiile de la Brăila, Comana și Enisala au fișe în DEIMS.", to: "situri", hash: "flux", cta: "Stațiile de flux" },
               { t: "LifeWatch ERIC", b: "Centrul de date de la Sinaia și laboratoarele virtuale sunt nodul românesc al serviciilor LifeWatch pentru biodiversitate și ecosisteme.", href: "https://www.lifewatch.eu/", cta: "LifeWatch ERIC" },
             ].map((c) => (
               <Card key={c.t}>
@@ -398,8 +397,8 @@ export default function HomePage() {
             ))}
           </Grid>
           <h3 className="mt-11 mb-3 font-display text-[22px] font-bold">Stațiile de flux din România</h3>
-          <IcosTable rows={icos} />
-          <p className="mt-2.5 text-[13px] text-subtle">Proiectul a instalat cinci stații de flux. Trei au deja fișe în DEIMS-SDR ca situri eLTER_ICOS, iar POLI și BV se urmăresc în LTSER Explorer. Ultimele două rânduri provin din catalogul de metadate ICOS Carbon Portal (interogare SPARQL din 7 noiembrie 2026).</p>
+          <FluxTable rows={flux} />
+          <p className="mt-2.5 text-[13px] text-subtle">Proiectul a instalat cinci stații de flux. Trei au deja fișe în DEIMS-SDR, iar POLI și BV se urmăresc în LTSER Explorer.</p>
         </Container>
       </Band>
 
@@ -409,8 +408,8 @@ export default function HomePage() {
           <Grid cols={3}>
             {[
               ["Viziune", "Ecosistemele României, de la crestele carpatice până la Delta Dunării, sunt observate continuu, iar datele despre ele sunt deschise tuturor celor care iau decizii pe baza lor."],
-              ["Misiune", "Legăm cercetarea de teren, monitorizarea pe termen lung și analiza datelor într-o singură infrastructură, conectată la LifeWatch ERIC, eLTER RI și ICOS."],
-              ["Obiective strategice", "Extinderea rețelei de senzori, armonizarea protocoalelor cu standardele eLTER și ICOS și transformarea datelor în servicii pentru restaurarea ecologică și Planul Național de Restaurare."],
+              ["Misiune", "Legăm cercetarea de teren, monitorizarea pe termen lung și analiza datelor într-o singură infrastructură, conectată la LifeWatch ERIC și eLTER RI."],
+              ["Obiective strategice", "Extinderea rețelei de senzori, armonizarea protocoalelor cu standardele eLTER și transformarea datelor în servicii pentru restaurarea ecologică și Planul Național de Restaurare."],
             ].map(([t, b]) => (
               <Card key={t}>
                 <CardBody>
@@ -474,7 +473,7 @@ export default function HomePage() {
       <Band id="proiecte">
         <Container>
           <SectionHeader eyebrow="Rețea" title="Infrastructuri și proiecte partenere" />
-          <Grid cols={4}>
+          <Grid cols={3}>
             {PARTNERS.map((p) => (
               <a key={p.name} href={p.href} target="_blank" rel="noreferrer" className="flex flex-col rounded-xl border border-border bg-surface transition-[border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-accent">
                 <CardBody>
@@ -512,7 +511,7 @@ export default function HomePage() {
               <b>iNaturalist</b> pentru observații verificabile; fotografiile incluse au licențe Creative Commons, cu autorul afișat. <b>GBIF</b> pentru numărul de ocurențe.
             </p>
             <p>
-              <b>NASA POWER</b> pentru climatologia lunară, <b>EEA și Copernicus</b> pentru Natura 2000 și straturile de habitat, <b>ICOS Carbon Portal</b> pentru catalogul stațiilor, <b>ANM</b> pentru radarul de precipitații și avertizări, <b>CARTO</b> și <b>Natural Earth</b> pentru hărțile de bază.
+              <b>NASA POWER</b> pentru climatologia lunară, <b>EEA și Copernicus</b> pentru Natura 2000 și straturile de habitat, <b>ANM</b> pentru radarul de precipitații și avertizări, <b>CARTO</b> și <b>Natural Earth</b> pentru hărțile de bază.
             </p>
           </div>
         </Container>
@@ -535,7 +534,7 @@ export default function HomePage() {
   );
 }
 
-export function IcosTable({ rows }: { rows: LwPoint[] }) {
+export function FluxTable({ rows }: { rows: LwPoint[] }) {
   return (
     <div className="overflow-x-auto rounded-[10px] border border-border bg-surface">
       <table className="w-full border-collapse text-[14px]">
@@ -552,11 +551,11 @@ export function IcosTable({ rows }: { rows: LwPoint[] }) {
               <td className="border-b border-border px-2.5 py-2.5 font-semibold">{p.ro}</td>
               <td className="border-b border-border px-2.5 py-2.5">{CAT[p.cat].one}</td>
               <td className="tabular border-b border-border px-2.5 py-2.5">{p.lat.toFixed(3)}, {p.lon.toFixed(3)}</td>
-              <td className="border-b border-border px-2.5 py-2.5">{p.cat === "icos" ? "RCSES, Universitatea din București" : p.id === "icos-BSC" ? "NOAA Global Monitoring Laboratory" : "–"}</td>
+              <td className="border-b border-border px-2.5 py-2.5">RCSES, Universitatea din București</td>
               <td className="border-b border-border px-2.5 py-2.5 whitespace-nowrap">
                 <Link to={sheetKey(p)} className="text-[#2f7d4f] hover:underline dark:text-accent">Fișa</Link> ·{" "}
-                <a href={p.deims || p.link} target="_blank" rel="noreferrer" className="text-[#2f7d4f] hover:underline dark:text-accent">
-                  {p.deims ? "DEIMS" : "ICOS"} ↗
+                <a href={p.deims || LTSER_URL} target="_blank" rel="noreferrer" className="text-[#2f7d4f] hover:underline dark:text-accent">
+                  {p.deims ? "DEIMS" : "LTSER Explorer"} ↗
                 </a>
               </td>
             </tr>

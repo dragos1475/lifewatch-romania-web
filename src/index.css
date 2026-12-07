@@ -528,8 +528,7 @@
 .welcome-cat-statiune { fill: var(--welcome-cat-station); }
 .welcome-cat-ltser { fill: var(--welcome-cat-platform); }
 .welcome-cat-lter { fill: var(--welcome-cat-site); }
-.welcome-cat-icos { fill: var(--welcome-cat-flux); }
-.welcome-cat-icos-cat { fill: var(--welcome-cat-catalog); }
+.welcome-cat-flux { fill: var(--welcome-cat-flux); }
 .welcome-cat-meteo { fill: var(--welcome-cat-weather); }
 .welcome-map-label { fill: var(--welcome-muted); text-anchor: middle; font: 10px var(--font-mono); }
 .welcome-river-label { fill: var(--welcome-lime); font: italic 11px var(--font-display); }

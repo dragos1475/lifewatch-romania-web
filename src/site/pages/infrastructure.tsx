@@ -17,7 +17,7 @@ import { Card, CardBody, CardText, CardTitle, Tag } from "../components/lw-ui";
 import { ProjectCards } from "../components/project-cards";
 
 const PHOTOS = [
-  sitePhoto("47c58b77", "Stația de flux ICOS de la Enisala, vedere aeriană"),
+  sitePhoto("47c58b77", "Stația de flux de la Enisala, vedere aeriană"),
   sitePhoto("49bb8db2", "Structura infrastructurii de cercetare"),
   sitePhoto("ba0b7821", "Turnul de flux de la Enisala"),
   sitePhoto("00c041bf", "Instalarea unui turn de măsurare"),
@@ -53,7 +53,7 @@ const LABS: { where: string; title: string; body: string; link?: { hash: string;
   { where: "Brăila", title: "Genetică pentru studii ecologice în zone umede", body: "Secvențiere ADN, MALDI-TOF și microscopie de fluorescență pentru identificarea organismelor din probele de teren.", link: { hash: "genetica", label: "Echipamentele" } },
   { where: "Brăila · lunca Dunării", title: "Analiză ecologică complexă a zonelor umede inundabile", body: "Patru module: telemetrie și teledetecție mobilă, procese ecologice și experimentare, monitorizarea ecosistemelor terestre, identificarea și monitorizarea biodiversității la nivel de specie." },
   { where: "Orșova · ecosisteme fluviale", title: "Date geomatice și probe pentru ecosisteme acvatice fluviale", body: "Șase module: eroziune areală, procesare primară și modelare spațială, teledetecție, batimetrie, scanare geochimică XRF și un autolaborator pentru prelevarea probelor." },
-  { where: "Sinaia", title: "Centrul de date pentru volume mari de date (HPC)", body: "Cloud privat al universității, cu laboratoare virtuale conectate la LifeWatch, ICOS și eLTER.", link: { hash: "centru-date", label: "Configurația" } },
+  { where: "Sinaia", title: "Centrul de date pentru volume mari de date (HPC)", body: "Cloud privat al universității, cu laboratoare virtuale conectate la LifeWatch și eLTER.", link: { hash: "centru-date", label: "Configurația" } },
   { where: "Rețea națională · 20 de stații", title: "Stații climatice distribuite", body: "Monitorizează parametrii atmosferici pentru cercetări de microclimat, riscuri meteorologice și adaptarea la schimbările climatice.", link: { hash: "retea-teren", label: "Lista stațiilor" } },
   { where: "Rețea națională · 5 stații", title: "Stații complexe pentru fluxuri ecologice in situ", body: "Măsoară fluxurile de gaze cu efect de seră dintre suprafața terestră și atmosferă, ca să detecteze schimbările sistematice ale fluxurilor regionale." },
   { where: "Rețea națională", title: "Laboratorul mobil de cercetare socială", body: "Adună rapid datele sociale necesare pentru a cartografia efectele presiunilor umane asupra sistemelor socio-ecologice." },
@@ -76,7 +76,7 @@ const GENETICS: [string, string][] = [
 
 const NET_COUNTS: [string, string][] = [
   ["20", "stații climatice automate"],
-  ["5", "stații de flux eddy covariance, dintre care trei înregistrate ca stații ICOS"],
+  ["5", "stații de flux eddy covariance, dintre care trei înregistrate în DEIMS-SDR"],
   ["10", "radiometre UV CUV5"],
   ["5", "radiometre solare RaZON+"],
   ["5", "sonde cu neutroni cosmici pentru umiditatea solului"],
@@ -172,7 +172,7 @@ function FieldNetwork({ open }: { open: (i: number) => void }) {
           <Link to="acasa" hash="harta">Harta zonelor</Link>
         </Button>
         <Button asChild variant="outline" size="site-sm">
-          <Link to="situri" hash="icos">Stațiile de flux</Link>
+          <Link to="situri" hash="flux">Stațiile de flux</Link>
         </Button>
         <Button asChild variant="dark" size="site-sm">
           <a href={LTSER_URL} target="_blank" rel="noreferrer">
@@ -210,7 +210,7 @@ export default function InfrastructurePage() {
           <div className="grid gap-3">
             <p className="text-[12.5px] font-semibold tracking-[0.1em] text-lime uppercase">Proiectul LifeWatch România</p>
             <h1 className="font-display text-[32px] leading-[1.08] font-bold tracking-[-0.02em] text-balance sm:text-[42px] xl:text-[50px]">O infrastructură distribuită pentru ecosisteme și biodiversitate</h1>
-            <p className="max-w-[78ch] text-[16px] leading-[1.65] text-[#CFDCE2] sm:text-[17px]">Proiectul „Întărirea capacității de cercetare ecosistemică și biodiversitate a Universității din București prin e-știință și tehnologie” a construit laboratoare noi în patru stațiuni, o rețea de stații de observare în teren și un centru de date conectat la LifeWatch ERIC, eLTER și ICOS.</p>
+            <p className="max-w-[78ch] text-[16px] leading-[1.65] text-[#CFDCE2] sm:text-[17px]">Proiectul „Întărirea capacității de cercetare ecosistemică și biodiversitate a Universității din București prin e-știință și tehnologie” a construit laboratoare noi în patru stațiuni, o rețea de stații de observare în teren și un centru de date conectat la LifeWatch ERIC și eLTER.</p>
             <p className="text-[14px] text-[#A9BCC5]">Cod POC/448/1/1/126867 · Programul Operațional Competitivitate 2014–2020, Axa 1, Acțiunea 1.1.1</p>
             <div className="mt-2 flex flex-wrap gap-2.5">
               <Button asChild variant="lime" size="site">
@@ -225,7 +225,7 @@ export default function InfrastructurePage() {
           </div>
           <figure className="m-0 grid gap-1.5">
             <button type="button" onClick={() => open(0)} aria-label={`Mărește fotografia: ${PHOTOS[0].alt}`} className="cursor-zoom-in overflow-hidden rounded-xl border border-[#2C5A6E]">
-              <img src={asset(PHOTOS[0].src)} alt="Stația de flux ICOS de la Enisala, în zona umedă a Deltei Dunării, vedere aeriană" width={PHOTOS[0].w} height={PHOTOS[0].h} className="aspect-[16/10] w-full object-cover" />
+              <img src={asset(PHOTOS[0].src)} alt="Stația de flux de la Enisala, în zona umedă a Deltei Dunării, vedere aeriană" width={PHOTOS[0].w} height={PHOTOS[0].h} className="aspect-[16/10] w-full object-cover" />
             </button>
             <figcaption className="text-[13px] text-[#A9BCC5]">Stația de flux de la Enisala, Delta Dunării</figcaption>
           </figure>
@@ -250,7 +250,7 @@ export default function InfrastructurePage() {
 
       <Band id="proiect">
         <Container>
-          <SectionHeader eyebrow="Proiectul" title="De ce o infrastructură de cercetare pentru natură" lede="Proiectul modernizează infrastructura de cercetare a Universității din București pentru studiul ecosistemelor și al biodiversității și o aliniază la LifeWatch ERIC. Pe aceleași situri funcționează și componente eLTER și ICOS, iar acordurile de colaborare includ ICOS ERIC și DANUBIUS-RI." />
+          <SectionHeader eyebrow="Proiectul" title="De ce o infrastructură de cercetare pentru natură" lede="Proiectul modernizează infrastructura de cercetare a Universității din București pentru studiul ecosistemelor și al biodiversității și o aliniază la LifeWatch ERIC. Pe aceleași situri funcționează și componente eLTER, iar acordurile de colaborare includ DANUBIUS-RI." />
           <FeatureGrid
             className="mt-7"
             items={[
@@ -262,7 +262,7 @@ export default function InfrastructurePage() {
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
             <div className="grid content-start gap-3">
               <h3 className="font-display text-[22px] font-bold">Co-localizarea infrastructurilor</h3>
-              <p className="text-[15.5px] leading-[1.7] text-muted">În lunca Dunării, laboratoarele sunt organizate în zone de cercetare intensivă care răspund simultan cerințelor LifeWatch, ICOS, DANUBIUS și LTER. Aceleași parcele sunt monitorizate pentru biodiversitate, fluxuri de gaze, hidrologie și indicatori sociali, astfel încât datele pot fi puse împreună.</p>
+              <p className="text-[15.5px] leading-[1.7] text-muted">În lunca Dunării, laboratoarele sunt organizate în zone de cercetare intensivă care răspund simultan cerințelor LifeWatch, DANUBIUS și LTER. Aceleași parcele sunt monitorizate pentru biodiversitate, fluxuri de gaze, hidrologie și indicatori sociali, astfel încât datele pot fi puse împreună.</p>
               <p className="text-[15.5px] leading-[1.7] text-muted">Abordarea pornește de la ecologia sistemică și de la studiul complexității ecologice. Modelele asimilează date din cercetarea disciplinară și estimează proprietățile componentelor mai puțin studiate ale sistemelor.</p>
             </div>
             <div className="grid content-start gap-3 rounded-xl border border-border bg-ground p-5 sm:p-6">

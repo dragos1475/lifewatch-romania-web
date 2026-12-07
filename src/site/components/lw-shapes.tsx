@@ -1,4 +1,4 @@
-// Map symbols of the point categories: square stations, round sites, ICOS triangles, meteo diamonds.
+// Map symbols of the point categories: square stations, round sites, flux station triangles, meteo diamonds.
 import { CAT, type Cat } from "../content/lw";
 
 function inner(cat: Cat, s: number) {

@@ -60,8 +60,8 @@ export default function AboutPage() {
           </div>
         </section>
         <section className="grid content-start gap-4">
-          <SectionHeader index="02" eyebrow="Afilieri" title="Infrastructuri europene de cercetare" lede="Siturile planificate în Bălțile Brăilei și în Delta Dunării servesc LifeWatch, ICOS, eLTER și DANUBIUS-RI." />
-          <div className="grid gap-px overflow-hidden rounded-[18px] border border-border bg-border sm:grid-cols-2">
+          <SectionHeader index="02" eyebrow="Afilieri" title="Infrastructuri europene de cercetare" lede="Siturile planificate în Bălțile Brăilei și în Delta Dunării servesc LifeWatch, eLTER și DANUBIUS-RI." />
+          <div className="grid gap-px overflow-hidden rounded-[18px] border border-border bg-border sm:grid-cols-2 sm:[&>a:last-child:nth-child(odd)]:col-span-2">
             {INFRASTRUCTURES.map((i) => (
               <a key={i.id} href={i.url} target="_blank" rel="noreferrer" className="group grid content-start gap-1.5 bg-surface p-4 transition-colors hover:bg-surface-2/60">
                 <span className="flex items-start justify-between gap-3">

@@ -10,7 +10,7 @@ export const FAQ: Faq[] = [
   {
     id: "ce-este",
     q: "Ce este LifeWatch România?",
-    a: "Este infrastructura națională de cercetare e-Science pentru biodiversitate și ecosisteme, găzduită de Universitatea din București. Reunește patru stații de teren, platforme de monitorizare pe termen lung și centrul de date de la Sinaia și contribuie la LifeWatch ERIC, eLTER, ICOS și DANUBIUS-RI.",
+    a: "Este infrastructura națională de cercetare e-Science pentru biodiversitate și ecosisteme, găzduită de Universitatea din București. Reunește patru stații de teren, platforme de monitorizare pe termen lung și centrul de date de la Sinaia și contribuie la LifeWatch ERIC, eLTER și DANUBIUS-RI.",
     link: { label: "Despre infrastructură", to: "despre" },
   },
   {

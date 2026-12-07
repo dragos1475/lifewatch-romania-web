@@ -219,7 +219,7 @@ const FOOTER: { title: string; links: MenuLink[] }[] = [
       { label: "Acces la infrastructură", note: "", to: "acces" },
       { label: "Siturile noastre", note: "", to: "situri", hash: "noastre" },
       { label: "Rețeaua LTER România", note: "", to: "situri", hash: "retea" },
-      { label: "Stațiile ICOS", note: "", to: "situri", hash: "icos" },
+      { label: "Stațiile de flux", note: "", to: "situri", hash: "flux" },
       { label: "Platformele LTSER", note: "", to: "platforme" },
     ],
   },
@@ -231,7 +231,6 @@ const FOOTER: { title: string; links: MenuLink[] }[] = [
       { label: "Catalog de date", note: "", to: "date" },
       { label: "API de acces", note: "", to: "date/api" },
       { label: "LTER România în DEIMS", note: "", href: "https://deims.org/networks/4260f964-0ac4-4406-8adc-5afc06e31779" },
-      { label: "ICOS Carbon Portal", note: "", href: "https://data.icos-cp.eu/portal/" },
     ],
   },
   {
@@ -239,7 +238,7 @@ const FOOTER: { title: string; links: MenuLink[] }[] = [
     links: [
       { label: "Despre LifeWatch România", note: "", to: "despre" },
       { label: "Proiecte", note: "", to: "proiecte" },
-      { label: "LifeWatch, eLTER și ICOS", note: "", to: "acasa", hash: "icos-elter" },
+      { label: "LifeWatch și eLTER", note: "", to: "acasa", hash: "infrastructuri" },
       { label: "Ce construim", note: "", to: "acasa", hash: "idei" },
       { label: "Surse de date și licențe", note: "", to: "acasa", hash: "surse" },
       { label: "Contact", note: "", to: "contact" },
@@ -252,7 +251,7 @@ function Institutions() {
   return (
     <section aria-label="Instituții" className="border-t border-border bg-background">
       <Container className="flex flex-wrap items-center justify-between gap-x-12 gap-y-5 py-7">
-        <p className="max-w-[560px] text-[15px] leading-[1.55]">LifeWatch România este infrastructura de cercetare colocată LifeWatch, eLTER și ICOS a Universității din București. Stațiunile de la Brăila și Sinaia sunt coordonate de Centrul de Cercetare în Ecologie Sistemică și Sustenabilitate (RCSES) de la Facultatea de Biologie.</p>
+        <p className="max-w-[560px] text-[15px] leading-[1.55]">LifeWatch România este infrastructura de cercetare colocată LifeWatch și eLTER a Universității din București. Stațiunile de la Brăila și Sinaia sunt coordonate de Centrul de Cercetare în Ecologie Sistemică și Sustenabilitate (RCSES) de la Facultatea de Biologie.</p>
         <div className="flex flex-wrap items-center gap-4 rounded-xl bg-white px-4 py-3">
           <a href="https://unibuc.ro/" target="_blank" rel="noreferrer">
             <img src={asset(LOGOS.ub.src)} alt={LOGOS.ub.alt} width={259} height={58} className="h-[52px] w-auto" />
@@ -276,7 +275,7 @@ function Footer() {
             <img src={asset(LOGOS.lifewatch.src)} alt={LOGOS.lifewatch.alt} width={110} height={60} className="h-[60px] w-auto" />
           </span>
           <b className="font-display text-[22px] font-extrabold text-white">LifeWatch România</b>
-          <p className="max-w-[400px] text-[14px] leading-[1.6] text-[#CFDCE2]">Infrastructură de cercetare a Universității din București pentru biodiversitate, ecosisteme și sisteme socio-ecologice, conectată la LifeWatch ERIC, eLTER RI și ICOS.</p>
+          <p className="max-w-[400px] text-[14px] leading-[1.6] text-[#CFDCE2]">Infrastructură de cercetare a Universității din București pentru biodiversitate, ecosisteme și sisteme socio-ecologice, conectată la LifeWatch ERIC și eLTER RI.</p>
           <p className="max-w-[400px] text-[14px] leading-[1.6] text-[#CFDCE2]">Centrul de Cercetare în Ecologie Sistemică și Sustenabilitate (RCSES), Facultatea de Biologie, Universitatea din București · Splaiul Independenței 91–95, București</p>
           <div>
             <button type="button" onClick={() => openHelp("Întrebare generală")} className="h-9 rounded-md bg-lime px-3 text-[14px] font-bold text-navy hover:bg-[#a8d662]">
@@ -298,7 +297,7 @@ function Footer() {
       </Container>
       <div className="border-t border-[#23485C]">
         <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4 text-[12.5px] text-[#A9BCC5]">
-          <span>© {LW_GENERATED.slice(0, 4)} Universitatea din București · Date: DEIMS-SDR, ICOS Carbon Portal, iNaturalist, GBIF, NASA POWER, EEA/Copernicus, Natural Earth</span>
+          <span>© {LW_GENERATED.slice(0, 4)} Universitatea din București · Date: DEIMS-SDR, iNaturalist, GBIF, NASA POWER, EEA/Copernicus, Natural Earth</span>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <span>Instantaneu de date actualizat la {formatDay(LW_GENERATED)}</span>
             <ThemeChoice className="border-white/15 bg-white/5 [&_button]:text-[#A9BCC5] [&_button:hover]:text-white [&_button[aria-checked=true]]:text-foreground" />

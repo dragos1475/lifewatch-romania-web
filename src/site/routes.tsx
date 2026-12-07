@@ -53,7 +53,7 @@ const RO_ROUTES: SiteRoute[] = [
     image: photoSrc(s.photo, 1200),
     searchable: false,
   })),
-  page("situri", "Situri LTER și ICOS", "Toate siturile românești din registrul european DEIMS-SDR, cu stațiile de flux și cu cele 20 de stații climatice LifeWatch.", SitesPage),
+  page("situri", "Situri LTER și stații de flux", "Toate siturile românești din registrul european DEIMS-SDR, cu stațiile de flux și cu cele 20 de stații climatice LifeWatch.", SitesPage),
   ...LW_POINTS.map((p) => ({
     key: sheetKey(p),
     title: p.ro,

@@ -1,4 +1,4 @@
-// The LTER network of Romania: our sites, the sortable table of all DEIMS-SDR sites and the ICOS
+// The LTER network of Romania: our sites, the sortable table of all DEIMS-SDR sites and the flux
 // stations.
 import { useMemo, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
@@ -13,15 +13,15 @@ import { SiteCard } from "./home";
 import { NetworkStripes } from "../components/climate-stripes";
 
 const DEIMS = LW_POINTS.filter((p) => p.deims);
-const RANK = ["ltser", "icos", "meteo", "lter"];
+const RANK = ["ltser", "flux", "meteo", "lter"];
 
-type Filter = "all" | "ours" | "ltser" | "lter" | "icos" | "meteo";
+type Filter = "all" | "ours" | "ltser" | "lter" | "flux" | "meteo";
 const FILTERS: [Filter, string][] = [
   ["all", "Toate"],
   ["ours", "Ale noastre"],
   ["ltser", "Platforme LTSER"],
   ["lter", "Situri LTER"],
-  ["icos", "Flux"],
+  ["flux", "Flux"],
   ["meteo", "Stații climatice în DEIMS"],
 ];
 type Col = "ro" | "cat" | "code" | "established" | "area_ha" | "elev" | "species" | "n2k";
@@ -37,7 +37,7 @@ const COLS: [Col, string][] = [
 ];
 function value(p: LwPoint, k: Col): string | number {
   if (k === "code") return siteCode(p) ?? "";
-  if (k === "cat") return ["ltser", "lter", "icos", "meteo"].indexOf(p.cat);
+  if (k === "cat") return ["ltser", "lter", "flux", "meteo"].indexOf(p.cat);
   if (k === "elev") return p.elev?.max ?? -1;
   if (k === "species") return p.inat?.species ?? 0;
   if (k === "n2k") return p.n2k?.length ?? 0;
@@ -116,7 +116,7 @@ function NetworkTable() {
 
 export default function SitesPage() {
   const ours = DEIMS.filter((p) => p.ours).sort((a, b) => RANK.indexOf(a.cat) - RANK.indexOf(b.cat));
-  const icos = LW_POINTS.filter((p) => p.cat === "icos");
+  const flux = LW_POINTS.filter((p) => p.cat === "flux");
   return (
     <>
       <section className="bg-navy text-white">
@@ -126,7 +126,7 @@ export default function SitesPage() {
             <h1 className="font-display text-[34px] leading-[1.08] font-bold tracking-[-0.02em] sm:text-[44px] xl:text-[52px]">Situri de cercetare pe termen lung</h1>
             <p className="max-w-[78ch] text-[16px] leading-[1.65] text-[#CFDCE2] sm:text-[17px]">Toate siturile românești din registrul european DEIMS-SDR, cu stațiile de flux și cu cele 20 de stații climatice LifeWatch. Siturile operate de Universitatea din București sunt marcate separat.</p>
           </div>
-          <LwMap points={LW_POINTS.filter((p) => p.cat !== "statiune")} label="Harta siturilor LTER și a stațiilor ICOS" className="h-[300px] rounded-xl border border-[#2C5A6E]" />
+          <LwMap points={LW_POINTS.filter((p) => p.cat !== "statiune")} label="Harta siturilor LTER și a stațiilor de flux" className="h-[300px] rounded-xl border border-[#2C5A6E]" />
         </Container>
       </section>
       <nav aria-label="Secțiuni" className="border-b border-border bg-background">
@@ -134,7 +134,7 @@ export default function SitesPage() {
           {[
             ["noastre", "Siturile noastre"],
             ["retea", "Toată rețeaua"],
-            ["icos", "Stațiile ICOS"],
+            ["flux", "Stațiile de flux"],
             ["clima", "Clima din 1961"],
           ].map(([id, label]) => (
             <Link key={id} to="situri" hash={id} className="inline-flex min-h-[38px] shrink-0 items-center rounded-md border border-border px-3.5 text-[14px] font-semibold text-navy hover:border-navy hover:bg-navy hover:text-white dark:text-foreground dark:hover:border-lime dark:hover:bg-lime dark:hover:text-navy">
@@ -165,15 +165,15 @@ export default function SitesPage() {
         </Container>
       </Band>
 
-      <Band id="icos">
+      <Band id="flux">
         <Container>
-          <SectionHeader eyebrow="ICOS · Integrated Carbon Observation System" title="Stațiile de flux ecosistemic" lede="Proiectul LifeWatch România a instalat cinci stații de flux, iar una dintre ele, într-o zonă umedă, măsoară și metanul. Trei sunt înregistrate în DEIMS ca stații ICOS. Turnurile lor de covarianță turbulentă măsoară schimburile de dioxid de carbon, apă și energie dintre ecosisteme și atmosferă pe terenurile agricole de pe Insula Mare a Brăilei, în Parcul Natural Comana din bazinul Neajlovului și în zonele umede de la Enisala, în Rezervația Biosferei Delta Dunării. Celelalte două, codificate POLI și BV, apar în LTSER Explorer." />
+          <SectionHeader eyebrow="Covarianță turbulentă · eddy covariance" title="Stațiile de flux ecosistemic" lede="Proiectul LifeWatch România a instalat cinci stații de flux, iar una dintre ele, într-o zonă umedă, măsoară și metanul. Trei sunt înregistrate în DEIMS-SDR. Turnurile lor de covarianță turbulentă măsoară schimburile de dioxid de carbon, apă și energie dintre ecosisteme și atmosferă pe terenurile agricole de pe Insula Mare a Brăilei, în Parcul Natural Comana din bazinul Neajlovului și în zonele umede de la Enisala, în Rezervația Biosferei Delta Dunării. Celelalte două, codificate POLI și BV, apar în LTSER Explorer." />
           <div className="mt-8 grid gap-5 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {icos.map((p) => (
+            {flux.map((p) => (
               <Card key={p.key}>
                 <CardBody>
                   <div>
-                    <CatTag cat="icos" />
+                    <CatTag cat="flux" />
                   </div>
                   <CardTitle>{p.ro}</CardTitle>
                   <CardText>{p.abstract || (p.ltser?.code === "POLI" ? "Turn de covarianță turbulentă din rețeaua LifeWatch, la Polizești, cu o sondă cu neutroni cosmici pentru umiditatea solului." : "Turn de covarianță turbulentă din rețeaua LifeWatch, amplasat lângă stația climatică BV-Brv.")}</CardText>
@@ -192,11 +192,6 @@ export default function SitesPage() {
                             DEIMS <ArrowUpRight />
                           </a>
                         </Button>
-                        <Button asChild variant="outline" size="site-sm">
-                          <a href="https://data.icos-cp.eu/portal/" target="_blank" rel="noreferrer">
-                            Carbon Portal <ArrowUpRight />
-                          </a>
-                        </Button>
                       </>
                     ) : null}
                     <Button asChild variant="outline" size="site-sm">
@@ -210,7 +205,7 @@ export default function SitesPage() {
             ))}
           </div>
           <Note className="mt-6">
-            <b>Unde sunt datele.</b> Metadatele stațiilor sunt în DEIMS-SDR. Datele de flux validate se publică prin ICOS Carbon Portal, unde se pot căuta după stație, variabilă și perioadă. Seriile semiorare ale tuturor celor cinci stații se văd în{" "}
+            <b>Unde sunt datele.</b> Metadatele stațiilor sunt în DEIMS-SDR. Seriile semiorare ale tuturor celor cinci stații se văd în{" "}
             <a href={LTSER_URL} target="_blank" rel="noreferrer" className="font-semibold text-[#2f7d4f] underline dark:text-accent">
               LTSER Explorer ↗
             </a>

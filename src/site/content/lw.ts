@@ -1,11 +1,11 @@
 // The data snapshot of the LifeWatch România network: research stations, LTSER platforms, LTER
-// sites, ICOS stations and eLTER weather stations, collected from DEIMS-SDR, NASA POWER,
-// iNaturalist, GBIF, ICOS Carbon Portal and the EEA Natura 2000 service.
+// sites, flux stations and eLTER weather stations, collected from DEIMS-SDR, NASA POWER,
+// iNaturalist, GBIF and the EEA Natura 2000 service.
 // Refresh with: node scripts/import-lw-data.mjs <path to the static site>.
 import raw from "./lw-data.json";
 import { isEn, numberLocale } from "../i18n/core";
 
-export type Cat = "statiune" | "ltser" | "lter" | "icos" | "icos-cat" | "meteo";
+export type Cat = "statiune" | "ltser" | "lter" | "flux" | "meteo";
 
 export interface LwImage {
   src: string;
@@ -130,13 +130,12 @@ export interface CatMeta {
   color: string;
   shape: "square" | "circle" | "triangle" | "diamond";
 }
-export const CAT_ORDER: Cat[] = ["statiune", "ltser", "lter", "icos", "icos-cat", "meteo"];
+export const CAT_ORDER: Cat[] = ["statiune", "ltser", "lter", "flux", "meteo"];
 export const CAT: Record<Cat, CatMeta> = {
   statiune: { label: "Stațiuni de cercetare UB", one: "Stațiune de cercetare", color: "#0E2A3B", shape: "square" },
   ltser: { label: "Platforme LTSER", one: "Platformă LTSER", color: "#2F7D4F", shape: "circle" },
   lter: { label: "Situri LTER", one: "Sit LTER", color: "#C96F12", shape: "circle" },
-  icos: { label: "Stații de flux (eddy covariance)", one: "Stație de flux ecosistemic", color: "#1F6E8C", shape: "triangle" },
-  "icos-cat": { label: "Catalog ICOS Carbon Portal", one: "Stație din catalogul ICOS", color: "#5C9DB8", shape: "triangle" },
+  flux: { label: "Stații de flux (eddy covariance)", one: "Stație de flux ecosistemic", color: "#1F6E8C", shape: "triangle" },
   meteo: { label: "Stații climatice LifeWatch", one: "Stație climatică LifeWatch", color: "#7B4F96", shape: "diamond" },
 };
 

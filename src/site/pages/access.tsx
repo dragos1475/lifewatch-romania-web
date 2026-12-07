@@ -186,7 +186,7 @@ export default function AccessPage() {
           <div className="grid gap-3">
             <p className="text-[12.5px] font-semibold tracking-[0.1em] text-lime uppercase">Acces</p>
             <h1 className="font-display text-[32px] leading-[1.08] font-bold tracking-[-0.02em] text-balance sm:text-[42px] xl:text-[50px]">Acces la infrastructura LifeWatch România</h1>
-            <p className="max-w-[78ch] text-[16px] leading-[1.65] text-[#CFDCE2] sm:text-[17px]">IC LifeWatch este infrastructura de cercetare colocată LifeWatch, eLTER și ICOS a Universității din București. Laboratoarele, echipamentele, centrul de date și datele ei sunt deschise cercetării și formării, pentru instituții academice, organisme publice și entități private. Pe această pagină găsiți cine răspunde de infrastructură și cum se cere accesul.</p>
+            <p className="max-w-[78ch] text-[16px] leading-[1.65] text-[#CFDCE2] sm:text-[17px]">IC LifeWatch este infrastructura de cercetare colocată LifeWatch și eLTER a Universității din București. Laboratoarele, echipamentele, centrul de date și datele ei sunt deschise cercetării și formării, pentru instituții academice, organisme publice și entități private. Pe această pagină găsiți cine răspunde de infrastructură și cum se cere accesul.</p>
           </div>
           <div className="grid gap-3 rounded-xl border border-[#2C5A6E] bg-navy-2 p-5">
             <h3 className="font-display text-[19px] font-bold">Pe scurt</h3>
@@ -234,7 +234,7 @@ export default function AccessPage() {
               <CardBody>
                 <p className="text-[12px] font-semibold tracking-[0.08em] text-accent uppercase">Coordonare</p>
                 <CardTitle>Directorul IC LifeWatch și RCSES</CardTitle>
-                <CardText>Directorul infrastructurii primește și aprobă cererile de acces, împreună cu coordonatorii stațiunilor. Centrul de Cercetare în Ecologie Sistemică și Sustenabilitate (RCSES) coordonează stațiunile de la Brăila și Sinaia și asigură participarea universității în LifeWatch ERIC, eLTER și ICOS.</CardText>
+                <CardText>Directorul infrastructurii primește și aprobă cererile de acces, împreună cu coordonatorii stațiunilor. Centrul de Cercetare în Ecologie Sistemică și Sustenabilitate (RCSES) coordonează stațiunile de la Brăila și Sinaia și asigură participarea universității în LifeWatch ERIC și eLTER.</CardText>
                 <Ext href="https://rcses.unibuc.ro/">rcses.unibuc.ro</Ext>
               </CardBody>
             </Card>
@@ -435,7 +435,7 @@ export default function AccessPage() {
           <div className="grid content-start gap-3 rounded-xl border border-border bg-ground p-5 sm:p-6">
             <h3 className="font-display text-[20px] font-bold">Textul de mulțumire</h3>
             <blockquote className="border-l-[3px] border-accent pl-4 text-[16px] leading-[1.6] italic" lang="en" data-no-tr>
-              Experiments in this paper were carried out in the collocated LifeWatch, eLTER, ICOS Research Infrastructure, Laboratory …, University of Bucharest.
+              Experiments in this paper were carried out in the collocated LifeWatch, eLTER Research Infrastructure, Laboratory …, University of Bucharest.
             </blockquote>
             <p className="text-[14px] text-subtle">Se completează denumirea laboratorului folosit.</p>
           </div>

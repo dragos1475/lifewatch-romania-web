@@ -1,5 +1,5 @@
 // Data sheet of one place of the network (/situri/<slug>/): list of all places, map, and tabs for
-// overview, habitats, climate, biodiversity, eLTER/ICOS and data/API. The snapshot is prerendered;
+// overview, habitats, climate, weather, biodiversity, networks and data/API. The snapshot is prerendered;
 // "live" buttons query the public services (iNaturalist, GBIF, NASA POWER) from the browser.
 import { useEffect, useMemo, useState, type KeyboardEvent, type ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
@@ -45,7 +45,7 @@ import { Gallery, useLightbox } from "../components/lw-gallery";
 import { ChipLink, Chips, H3, KeyValues, Note, PointTags, Tag } from "../components/lw-ui";
 import { isEn } from "../i18n/core";
 
-const ORDER = ["statiune", "ltser", "icos", "lter", "meteo", "icos-cat"];
+const ORDER = ["statiune", "ltser", "flux", "lter", "meteo"];
 const fold = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 const PLATFORM_OF: Record<string, string> = Object.fromEntries(Object.entries(PLATFORM_POINT).map(([slug, key]) => [key, slug]));
 
@@ -55,7 +55,7 @@ const TABS = [
   { id: "clima", label: "Climă" },
   { id: "vremea", label: "Vremea" },
   { id: "biodiversitate", label: "Biodiversitate" },
-  { id: "retele", label: "eLTER și ICOS" },
+  { id: "retele", label: "Rețele" },
   { id: "date", label: "Date și API" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
@@ -210,7 +210,7 @@ function Overview({ p }: { p: LwPoint }) {
       {p.text ? (
         <p className="mb-5 max-w-[820px] text-[17px] leading-[1.65] text-muted">{p.text}</p>
       ) : p.ltser ? (
-        <p className="mb-5 max-w-[820px] text-[17px] leading-[1.65] text-muted">{`${p.cat === "icos" ? "Stație de flux ecosistemic" : "Stație climatică"} din rețeaua de teren LifeWatch România, cu codul ${p.ltser.code}. Măsurătorile ei se văd în LTSER Explorer, iar aici găsiți clima de referință, habitatele și biodiversitatea din jurul ei.`}</p>
+        <p className="mb-5 max-w-[820px] text-[17px] leading-[1.65] text-muted">{`${p.cat === "flux" ? "Stație de flux ecosistemic" : "Stație climatică"} din rețeaua de teren LifeWatch România, cu codul ${p.ltser.code}. Măsurătorile ei se văd în LTSER Explorer, iar aici găsiți clima de referință, habitatele și biodiversitatea din jurul ei.`}</p>
       ) : null}
       {station || platform ? (
         <Note className="mb-5">
@@ -698,7 +698,7 @@ function Biodiversity({ p }: { p: LwPoint }) {
   );
 }
 
-/* ---------------------------------------------------------------- eLTER și ICOS */
+/* ---------------------------------------------------------------- Rețele */
 function SensorNetwork({ p }: { p: LwPoint }) {
   const l = p.ltser!;
   const place = placeText(p);
@@ -735,32 +735,19 @@ function SensorNetwork({ p }: { p: LwPoint }) {
 
 function Networks({ p }: { p: LwPoint }) {
   const rel = relatedOf(p);
-  if (p.custom) return <p className="text-subtle">Punctele libere nu au înregistrări în rețelele eLTER sau ICOS. Alegeți un sit din listă.</p>;
-  const has = p.cat === "icos" || p.cat === "icos-cat" || p.cat === "statiune" || p.networks?.length || p.observed?.length || p.deims || p.ltser;
+  if (p.custom) return <p className="text-subtle">Punctele libere nu au înregistrări în rețeaua eLTER. Alegeți un sit din listă.</p>;
+  const has = p.cat === "flux" || p.cat === "statiune" || p.networks?.length || p.observed?.length || p.deims || p.ltser;
   if (!has) return <p className="text-subtle">Fără informații de rețea pentru acest loc.</p>;
   return (
     <>
       {p.ltser ? <SensorNetwork p={p} /> : null}
-      {p.cat === "icos" && p.deims ? (
+      {p.cat === "flux" && p.deims ? (
         <Note className="mb-5">
           <b>Stație de flux ecosistemic.</b>{" "}
           {measuresCh4(p)
-            ? "Turnul de covarianță turbulentă măsoară schimburile de CO₂, metan, vapori de apă și energie dintre ecosistem și atmosferă; metanul este măsurat cu un analizor LI-7700. Datele validate se publică prin ICOS Carbon Portal."
-            : "Turnul de covarianță turbulentă măsoară schimburile de CO₂, vapori de apă și energie dintre ecosistem și atmosferă. Datele validate se publică prin ICOS Carbon Portal."}
+            ? "Turnul de covarianță turbulentă măsoară schimburile de CO₂, metan, vapori de apă și energie dintre ecosistem și atmosferă; metanul este măsurat cu un analizor LI-7700."
+            : "Turnul de covarianță turbulentă măsoară schimburile de CO₂, vapori de apă și energie dintre ecosistem și atmosferă."}
         </Note>
-      ) : null}
-      {p.cat === "icos-cat" ? (
-        <>
-          <p className="mb-4 text-[17px] leading-[1.65] text-muted">{p.text}</p>
-          <div className="mb-5 flex flex-wrap gap-2">
-            <Button asChild variant="dark" size="site-sm">
-              <a href={p.link} target="_blank" rel="noreferrer">Fișa ICOS <ArrowUpRight /></a>
-            </Button>
-            <Button asChild variant="outline" size="site-sm">
-              <a href="https://data.icos-cp.eu/portal/" target="_blank" rel="noreferrer">ICOS Carbon Portal <ArrowUpRight /></a>
-            </Button>
-          </div>
-        </>
       ) : null}
       {p.cat === "statiune" ? (
         <>
@@ -818,11 +805,6 @@ function Networks({ p }: { p: LwPoint }) {
             <Button asChild variant="outline" size="site-sm">
               <a href="https://elter-ri.eu/" target="_blank" rel="noreferrer">eLTER RI <ArrowUpRight /></a>
             </Button>
-            {p.cat === "icos" ? (
-              <Button asChild variant="outline" size="site-sm">
-                <a href="https://data.icos-cp.eu/portal/" target="_blank" rel="noreferrer">ICOS Carbon Portal <ArrowUpRight /></a>
-              </Button>
-            ) : null}
           </div>
         </Section>
       ) : null}
@@ -850,7 +832,7 @@ function DataApi({ p }: { p: LwPoint }) {
     (apiId
       ? [
           `API LifeWatch România, ultimele măsurători ale stației ${p.ltser!.code}`,
-          `curl "https://[domeniu-api-lifewatch]/stations/${apiId}/measurements?${p.cat === "icos" ? `variables=co2_molar_fraction&variables=h2o_molar_fraction${measuresCh4(p) ? "&variables=ch4_molar_fraction" : ""}` : "variables=air_temperature&variables=air_humidity"}"`,
+          `curl "https://[domeniu-api-lifewatch]/stations/${apiId}/measurements?${p.cat === "flux" ? `variables=co2_molar_fraction&variables=h2o_molar_fraction${measuresCh4(p) ? "&variables=ch4_molar_fraction" : ""}` : "variables=air_temperature&variables=air_humidity"}"`,
         ]
       : ["API LifeWatch România, lista stațiilor din teren", `curl "https://[domeniu-api-lifewatch]/stations"`]) as [string, string],
   ];
@@ -997,7 +979,7 @@ export function SiteSheetPage({ point }: { point: LwPoint }) {
               ) : null}
               {p.link ? (
                 <Button asChild variant="outline" size="site-sm">
-                  <a href={p.link} target="_blank" rel="noreferrer">{p.cat === "icos-cat" ? "ICOS" : "Pagina UB"} <ArrowUpRight /></a>
+                  <a href={p.link} target="_blank" rel="noreferrer">Pagina UB <ArrowUpRight /></a>
                 </Button>
               ) : null}
               <Button asChild variant="outline" size="site-sm">

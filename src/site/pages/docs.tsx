@@ -77,7 +77,6 @@ export default function DocsPage() {
             {[
               ["https://github.com/GabrielMajeri/lifewatch-romania", "Platforma de date LifeWatch România", "Modelul de date, ingestia în TimescaleDB și API-ul FastAPI pentru măsurătorile brute."],
               ["https://github.com/alexdum/ltser", "Aplicația LTSER Explorer", "Aplicația R Shiny originală, cu teledetecția, rețelele și indicatorii sociali."],
-              ["https://www.icos-etc.eu/icos/documents/instructions/", "Instrucțiunile ICOS ETC", "Standardele pentru colectarea și stocarea datelor de monitorizare a mediului."],
               ["http://statistici.roda.ro/", "Arhiva Română de Date Sociale", "Sursa indicatorilor de populație și emigrație."],
             ].map(([href, title, body]) => (
               <li key={href} className="grid content-start gap-1 rounded-[14px] border border-border bg-surface px-3.5 py-3 shadow-card">
